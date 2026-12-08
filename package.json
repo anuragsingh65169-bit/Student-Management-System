@@ -1,0 +1,21 @@
+{
+  "name": "student-management-system",
+  "version": "1.0.0",
+  "private": true,
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n SERVER,CLIENT -c blue,green \"pnpm dev:server\" \"pnpm dev:client\"",
+    "dev:client": "pnpm --filter @smss/client dev",
+    "dev:server": "pnpm --filter @smss/server dev",
+    "build": "pnpm --filter @smss/client build",
+    "test": "pnpm test:server",
+    "test:server": "pnpm --filter @smss/server test",
+    "start": "pnpm --filter @smss/server start"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
